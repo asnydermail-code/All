@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Goals &amp; Tasks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>My Goals &amp; Tasks</h1>
+            <p class="subtitle">Business &amp; Personal Dashboard</p>
+        </header>
+
+        <!-- Overall Progress -->
+        <section class="overall-stats">
+            <div class="stat-card">
+                <span class="stat-number" id="total-tasks">0</span>
+                <span class="stat-label">Total Tasks</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="completed-tasks">0</span>
+                <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="overall-percent">0%</span>
+                <span class="stat-label">Progress</span>
+            </div>
+        </section>
+
+        <!-- Add Task Form -->
+        <section class="add-task">
+            <h2>Add New Task</h2>
+            <form id="task-form">
+                <div class="form-row">
+                    <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                </div>
+                <div class="form-row form-selects">
+                    <select id="task-category" required>
+                        <optgroup label="Work - Sales &amp; Business">
+                            {% for cat in categories['work'] %}
+                            <option value="{{ cat }}">{{ cat }}</option>
+                            {% endfor %}
+                        </optgroup>
+                        <optgroup label="Personal Goals">
+                            {% for cat in categories['personal'] %}
+                            <option value="{{ cat }}">{{ cat }}</option>
+                            {% endfor %}
+                        </optgroup>
+                    </select>
+                    <select id="task-priority">
+                        <option value="high">High Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    </select>
+                    <button type="submit">Add Task</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Filter Tabs -->
+        <section class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="work">Work</button>
+            <button class="filter-btn" data-filter="personal">Personal</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </section>
+
+        <!-- Category Progress Bars -->
+        <section class="progress-section">
+            <h2>Progress by Category</h2>
+            <div id="progress-bars"></div>
+        </section>
+
+        <!-- Task Lists -->
+        <section class="tasks-section">
+            <div class="task-group" id="work-group">
+                <h2>Work - Sales &amp; Business</h2>
+                <div id="work-tasks" class="task-list"></div>
+            </div>
+            <div class="task-group" id="personal-group">
+                <h2>Personal Goals</h2>
+                <div id="personal-tasks" class="task-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
