@@ -1,0 +1,14 @@
+{
+  "_comment": "Editable freight config (§7.2). Which vendors gate freight on WEIGHT (pounds) rather than dollars, and the per-foot wire weights used to compute it. Data, not engine code -- edit here, not in the engine.",
+  "weight_freight_vendors": {
+    "WIRE": {"free_lb": 5000, "min_lb": 2500},
+    "COND": {"free_lb": 10000, "min_lb": null}
+  },
+  "wire_weights_lb_per_ft": {
+    "THHN10": 0.039,
+    "THHN8": 0.065,
+    "THHN6": 0.098,
+    "THHN4": 0.1573,
+    "BARESD6SOL": 0.0793
+  }
+}

@@ -1,0 +1,24 @@
+# Secrets / config (§13.1 -- never commit)
+.env
+
+# Audit logs (§13.4)
+data/logs/
+
+# Generated synthetic fixtures
+fixtures/sample_data/
+
+# Real ERP exports -- commercially sensitive (§13.5). Never commit data.
+*LPF_Snapshot*.xlsx
+*POS_Data*.xlsx
+*Lead_Times*.xlsx
+Vendor_Terms_Input_Form*.xlsx
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# To-do app local DB (pre-existing app)
+todos.db

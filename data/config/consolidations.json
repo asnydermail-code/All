@@ -1,0 +1,33 @@
+{
+  "_comment": "Editable consolidation rules (§8). Andrew maintains this; add/remove freely. type = FOLD | ZERO | DRAIN. Seeded with the validated examples from the handoff. These are DATA, not code -- the engine reads them at runtime.",
+  "rules": [
+    {
+      "type": "FOLD",
+      "dying_mfr": "EZSLR", "dying_sku": "JB-1.2",
+      "successor_mfr": "EZSLR", "successor_sku": "JB-1.XL",
+      "note": "folded into JB-1.XL (same mfr)"
+    },
+    {
+      "type": "FOLD",
+      "dying_mfr": "BPT", "dying_sku": "DS100",
+      "successor_mfr": "NSI", "successor_sku": "DS184",
+      "note": "cross-mfr fold: NSI DS184 inherits BPT DS100 rate (NSI history empty); successor uses NSI lead time/target/terms"
+    },
+    {
+      "type": "ZERO",
+      "dying_mfr": "PEGSO", "dying_sku": "PF-DRW85",
+      "successor_mfr": "PEGSO", "successor_sku": "PF-SF70",
+      "note": "zeroed: PF-SF70 already a ~13k/mo mover; do not fold (would double count)"
+    },
+    {
+      "type": "DRAIN",
+      "dying_mfr": "IRIDG", "dying_sku": "XR-10-168M",
+      "note": "DRAIN to clear -B variant overstock; manual judgment, not auto-bought"
+    },
+    {
+      "type": "DRAIN",
+      "dying_mfr": "IRIDG", "dying_sku": "XR-100-168M",
+      "note": "DRAIN to clear -B variant overstock; manual judgment, not auto-bought"
+    }
+  ]
+}
